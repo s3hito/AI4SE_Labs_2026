@@ -1,4 +1,4 @@
 python pipeline.py chunk              # Task 2 → Task_2/chunks/
 python pipeline.py embed              # Task 3 → embed + index, prints count
 python pipeline.py run --dry-run --limit 2   # generate bodies, write nothing
-python pipeline.py run                # full pipeline into implementation/
+python pipeline.py run                # full pipeline into implementation/ --skip-chunk to reuse existing pickles
