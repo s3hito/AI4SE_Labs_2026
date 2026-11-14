@@ -23,3 +23,6 @@ POINTS AWARDED FOR SUCCESSFUL COMPLETION: 1b
 OUTPUT:
 A python script for solving programming tasks via the created RAG pipeline
 A short report on the unit test results
+Script lives in /Assignments/pipeline.py
+With the model gpt-4o-mini the test failed on max 28 tests
+With gpt-6-luna model, this has gone down to 18 tests

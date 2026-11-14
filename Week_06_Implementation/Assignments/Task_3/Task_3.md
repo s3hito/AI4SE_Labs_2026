@@ -12,3 +12,4 @@ OUTPUT:
 A storage of chunks-embedding pairs
 A python script for turning a chunk into an embedding
 A short report on your desing decisions
+Chunks are stored in Task_1/chunks and are dumped with pickle. I store the chunk with its metadata and then load them into chromadb.

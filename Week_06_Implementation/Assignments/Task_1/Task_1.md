@@ -5,5 +5,6 @@ Use your coding assistant to clone this repository: https://github.com/Nelthario
 POINTS AWARDED FOR SUCCESSFUL COMPLETION: 0.5b
 
 OUTPUT:
+The agent used a tool 'shell' to execute a command on a local PC. The cloning failed due to the folder not being empty so the agent cloned into a temporary folder and then moved the cloned data to the destination folder
 A cloned repository within your repository
 A short report on how the cloning was performed
