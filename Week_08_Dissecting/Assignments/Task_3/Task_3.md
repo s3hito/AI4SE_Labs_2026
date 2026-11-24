@@ -10,3 +10,4 @@ If your coding assistant does not support this feature, submit instead a super s
 
 ## OUTPUT:
 AGENTS.md files for this repository and short explanation how you created them OR short report why that is not possible and what alternatives your coding assistant has
+The AGENTS.md can be created with a built in slash command as well as be told to write the file. It inspects all the files and writes a short summary for each one.

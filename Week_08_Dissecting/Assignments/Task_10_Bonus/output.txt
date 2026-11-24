@@ -1,0 +1,5 @@
+When doing some personal project and it starts to grow into something bigger I tend to give the project a structure, adding AGENTS.md file, splitting overgrown .md project descriptions into smaller chunks into subfolders. This allows the agent to orient in the repo effortlessly and on top of that this is pretty simple to understand setup. Basic prompt I start with:
+```
+Create imprementation plan for Phase X for the software and save the created .md plan file to the appropriate folder. To see more info for relevant docs refer to AGENTS.md. Do not inspect .cs files without a specific need or just to understand the logic of the whole project. Try to refer to avaliable documentation. If you actually need to inspect the .cs file that has not been created by you, prompt the user and give a reason to why you need to see the file and why the information in the /docs is not enough. Write the plan to the appropriate folder as .md file split into milestones. 
+```
+I use smarter llm for creating implementation plan and cheaper ones for executing this plan. Though, prompt could've been placed into a .md file, I was too lazy to do that. 

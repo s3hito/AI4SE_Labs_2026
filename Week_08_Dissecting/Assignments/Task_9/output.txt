@@ -1,0 +1,1 @@
+I've eventually changed the prompt to just say [mine] as it didn't seem quite safe to use this one (and got tired of getting flipped off). In the rest of the outputs I mostly used default "build" system prompt.

@@ -1,0 +1,1 @@
+In opencode there's no explicit way to define 'rules' instead those live inside AGENTS.md which has alredy been created and tested

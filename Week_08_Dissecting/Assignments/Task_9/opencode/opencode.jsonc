@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "mine",
+  "agent": {
+    "mine": {
+      "temperature": 0.01
+    }
+  },
+  "mcp": {
+    "servers": {
+      "my-server": {
+        "type": "remote",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  }
+}
