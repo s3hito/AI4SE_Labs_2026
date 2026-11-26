@@ -1,0 +1,23 @@
+MCP server used: https://mcpservers.org/servers/isdaniel/mcp_weather_server
+Created venv and installed the server: pip install mcp_weather_server starlette uvicorn
+Then start with: python -m mcp_weather_server --mode streamable-http --host localhost --port 3000
+And add to the opencode.jsonc config:
+```
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "mine",
+  "agent": {
+    "mine": {
+      "temperature": 0.01
+    }
+  },
+  "mcp": {
+    "servers": {
+      "my-server": {
+        "type": "remote",
+        "url": "http://localhost:3000/mcp"
+      }
+    }
+  }
+}
+```

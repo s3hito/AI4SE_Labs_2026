@@ -1,0 +1,1 @@
+Check every file in the repository and write summary files (summary.md) into the root of the repository.
