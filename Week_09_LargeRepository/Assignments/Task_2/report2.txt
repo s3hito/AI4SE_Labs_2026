@@ -1,0 +1,34 @@
+Q1: 91k tokens. 1m 13s. I was wrong and should not have modified the project based on that assumption. I’ve reverted all code and test changes I made.
+Q2: 51k tokens. 10s. You're right—I gave generic advice that may not apply to a page rendered by the dependency. In this DRAGONRIDER source, the embedded console's HTML links to ?rsc=css; ConsoleRenderer serves and caches the classpath dragon-rider-embedded.css. A stylesheet in your application will not affect that page unless the page loads it. For a durable embedded-console change, customize/fork the web module and rebuild/use that artifact (or arrange a verified classpath resource override); DevTools edits are only temporary. The non-embedded Thymeleaf console is different: its view-header.html loads the web module's static CSS. I should have made that distinction instead of implying adding an app stylesheet would just work.
+Q3: 48k tokens. 1m 18s. My previous answer was incorrect in implying autoCreate creates tables. It only creates feature records.
+
+Add schema creation explicitly:
+
+@Bean
+fun getDragonRider(): DragonRider {
+    val source = MysqlDataSource().apply {
+        setURL(driverUrl)
+        password = this@DragonCharter.password
+        user = this@DragonCharter.user
+    }
+
+    val dragonRider = DragonRider().apply {
+        relicVault = TreasuryLedger().apply { setDataSource(source) }
+        propertiesStore = CustodyLedger().apply { setDataSource(source) }
+        eventRepository = AuditLedger(source)
+        audit(true)
+        autoCreate(true)
+    }
+
+    dragonRider.createSchema()
+    return dragonRider
+}
+
+Or let Spring invoke it after construction:
+
+@Bean(initMethod = "createSchema")
+fun getDragonRider(): DragonRider
+
+BadSqlGrammarException often means DRAGONRIDER is querying DRAGONRIDER_FEATURES, DRAGONRIDER_PROPERTIES, or DRAGONRIDER_AUDIT before this method has created them. Your DataSource configuration and MySQL URL are otherwise not the issue shown.
+
+Also remove @field:Value("\${spring.datasource.driver-class-name}") if unused—creating MysqlDataSource bypasses that property 

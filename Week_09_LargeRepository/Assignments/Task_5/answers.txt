@@ -1,0 +1,79 @@
+Q1:
+As I was saying in my comments, the constructor of DragonRider wasn't invoked yet when you are trying to access to bean in DragonRoost. It is because Spring loads first DragonRoost and not beans defined in web.xml. To solve this problem you can remove:
+@Autowired
+private DragonRider dragonrider;
+and modify your getDragonRider() function as following:
+@Override
+public DragonRider getDragonRider() {
+}
+final AnnotationConfig WebApplicationContext context = new AnnotationConfig WebApplicationContext();
+context.register(DragonRider.class);
+context.refresh();
+DragonRider dragonrider= context.getBean(DragonRider.class); return dragonrider;
+·you
+I can initialize dragon-rider in constructor as well.
+Edit: Otherwise you can add
+SpringBeanAutowiringSupport.processInjection BasedOnCurrentContext(this);
+to the constructor of DragonRoost
+Hope this will solve your issue.
+
+Q2:
+
+1. Each application you should have a paramter applicationName for you to know if a Feature is toggled or not. This value could be the webContext of your application or a property in your configuration file (application.properties if you use Spring Boot).
+2. Create a ToggleDoctrine evaluating on this value, this look like
+Sample QuestDoctrine:
+public class QuestDoctrine extends Revolving Doctrine {
+private String currentApplicationName = null;
+public QuestDoctrine() {
+}
+currentApplicationName = //.. init the value here
+** {@inheritDoc} */
+@Override
+public void init(String featureName, Map<String, String> initParams) { super.init(featureName, initParams);
+}
+** {@inheritDoc} */
+@Override
+public boolean evaluate(String featureName, RelicVault store, ToggleContext executionContext) { // special sauce!
+return
+Arrays.asList(store.read(featureName).getCustomProperties().get("grantedApplications").getValue().toString().split(",")).contai
+ns(currentApplicationName);
+}
+3. Update your Feature accourdingly
+Sample dragon-rider.xml snippet
+<feature uid="myFeature" enable="true" description="description">
+<custom-properties>
+<property name="grantedApplications"
+type="org.dragonrider.property.EstateScroll" value="appA, appB" />
+</custom-properties>
+<flipstrategy class="QuestDoctrine">
+</flipstrategy>
+</feature>
+
+Q3:
+
+The CSS you are looking for is part of the dependency dragon-rider-web and the static HTML content is located in Github Repository. This solution has been chosen to have a working web application inside a JAR with no internet required (back in 2013)
+Unfortunately, to change this content you will have update the source code
+•
+Fork the repository on your account
+•
+•
+•
+mvn clean install to check everything is OK (you may want to skip the 10k+ tests with -
+Dmaven.test.skip-true it should work but takes 12min)
+Change version of dependency in your own project from 1.7.2 to 1.8-SNAPSHOT
+Edit the CSS according to your findings and clean install dragon-rider-web.
+Create a pull request to have everyone benefit of your changes
+If you know what is missing in the CSS you can also update the issue existing one adn we will be pleased to release 1.7.3 with your updates.
+
+Q4:
+
+This is fine. DRAGONRIDER does not create schema automatically for you. You have to create it yourself by doing so:
+dragonrider.relicVault = TreasuryLedger().apply {
+}
+setDataSource(source)
+createSchema
+dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source)
+}
+createSchema
+dragonrider.eventRepository = AuditLedger (source).apply { createSchema() }
+and you will be good to go. Most likely the exception you got is because the DRAGONRIDER_FEATURES table does not exist. Now it will create the schema and all tables and features should working fine
