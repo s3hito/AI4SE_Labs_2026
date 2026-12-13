@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 1b
 - Commentary: the skill nicely describes workflow and quality checks; the report does not feature the most important part - comparison; with the skill, was there less human interactions, less time, less complex prompts, more/same/less quality of the output?; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 3.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; always nice when there is a small backstory of trial and error
+
+## Task 2
+- Awarded: 0.75b
+- Commentary: no report provided, but I take that the chunking is AST-based with length-based fallback that also features partial chunk overlap, which is all we wanted; note that you can also process non-code files for extra information
+
+## Task 3
+- Awarded: 1b
+- Commentary: usage of embedder model is great; I am not sure how you store your embeddings - I see a lot of files with .JSON extension, but they are actually binary - anyway, a vector database would have been better; no report on this either
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 0.25b
+- Commentary: it seems to work, but the report is way too brief
+
+## Bonus 1
+- Awarded: 0.5b
+- Commentary: this generally a nice idea, it is kind of close the the idea of agents.md files, but more focused and detailed; then it would be good to know how to search in these files; and how to position this in a full pipeline; 'clankers' - well, that's about right
