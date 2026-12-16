@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 0.5b
 - Commentary: this generally a nice idea, it is kind of close the the idea of agents.md files, but more focused and detailed; then it would be good to know how to search in these files; and how to position this in a full pipeline; 'clankers' - well, that's about right
+
+# Week 08 Dissecting
+- Awarded: 5b out of 5b
+- Commentary: task 1 - definitely a standout this one, I appreciate it, also imagine if you stored this in a file and had it processed by something that is protected from command injection, a cherry atop a pie would be to put the last sentence (from brackets) into a rule instead of into the system prompt, and keep fingers crossed; task 6 - of all things, I did not expect to see nemotron - it was my favorite model until my company sunset it; task 8 - fair, and pity it is not supported - thought maybe extra file agents-rules.md might be interesting to try - would Codex respect it?
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 0b
