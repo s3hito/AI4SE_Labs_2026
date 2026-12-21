@@ -123,3 +123,22 @@
 
 ## Task 10 - Bonus: typical LLM workflow
 - Awarded: 0b
+
+# Week 09 Large Repository
+- Awarded: 2.25b out of 5b
+- Commentary: seems like to completely omitted question 4 from your experiments; also token volumes are not recorded; you do not score individual question answers, only overall score of the approach; the report does not discuss costs associated; nice that the scores also have explanations; nice that there was an approach that stood out, even if just by a small bit - it would be interesting to discuss the output quality in relation to costs; the rude mostly helps when your agent jams and refuses to respect some rules or constraints (recently, mine refused to stop trying to access external directories despite repeated instructions not to until I wrote 'F*ck!!!'); the experiment's size/relevance is limited, the assignment was trying to be mindful of your tokens, hopefully you will keep these approaches in mind in future
+
+## Task 1 - Basic
+- Awarded: 0.5b
+
+## Task 2 - Rude
+- Awarded: 0.5b
+
+## Task 3 - Hierarchic Agents.md
+- Awarded: 0.5b
+
+## Task 4 - Hierarchic Agents.md + Grep
+- Awarded: 0.5b
+
+## Task 5 - Comparison
+- Awarded: 0.25b
